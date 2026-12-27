@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "fieldnotes",
+  "version": "@VERSION@",
+  "name": "100 Million Advancements Mod",
+  "description": "100 million Survival challenges",
+  "environment": "*",
+  "mixins": [
+    "fieldnotes.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "26.4.1",
+    "java": ">=25",
+    "fabricloader": ">=0.19.0"
+  }
+}

@@ -1,0 +1,14 @@
+modLoader="lowcodefml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+[[mods]]
+modId="fieldnotes"
+version="@VERSION@"
+displayName="100 Million Advancements Mod"
+description="100 million Survival challenges"
+[[dependencies.fieldnotes]]
+modId="minecraft"
+mandatory=true
+versionRange="[26.4.1]"
+ordering="NONE"
+side="BOTH"
