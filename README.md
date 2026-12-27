@@ -1,6 +1,8 @@
 # 100 Million Advancements Mod
 
-I added a few more advancements to Minecraft.
+Ever thought Minecraft didn’t have enough advancements? Good news! I added **100 million**.
+
+In one test world, I earned 49 before the clock moved past 60:00.
 
 **Java Edition 26.4.1** · Singleplayer Survival · [Watch the 56-second demo][demo] · [Player guide](docs/wiki/Home.md)
 
@@ -44,6 +46,10 @@ In the mod, press **L** and select **All → Fit** to see the entire tree. Check
 **Advancement Master** is the name you’ll see in chat for the shared challenge system. It tracks combinations with scoreboards so Minecraft doesn’t have to load 100 million separate files.
 
 [How the catalog works](docs/wiki/Catalog.md) · [Controls and screenshots](docs/wiki/Advancements.md) · [Build from source](BUILDING.md)
+
+## License
+
+The mod and data pack code use the [MIT License](LICENSE). Original artwork and branding remain [all rights reserved](NOTICE.txt).
 
 ---
 

@@ -72,7 +72,10 @@ def generate(out):
         ZipFile(out / "100-Million-Advancements-Datapack-26.4.1.zip", "w") as standalone,
         ZipFile(out / "fieldnotes.rules", "w") as bundled,
     ):
+        root = Path(__file__).resolve().parents[1]
         for archive in [standalone, bundled]:
+            for name in ("LICENSE", "NOTICE.txt"):
+                write(archive, name, (root / name).read_text(encoding="utf8"))
             write(
                 archive,
                 "pack.mcmeta",

@@ -4,6 +4,7 @@
   "version": "@VERSION@",
   "name": "100 Million Advancements Mod",
   "description": "100 million Survival challenges",
+  "license": "MIT",
   "environment": "*",
   "mixins": [
     "fieldnotes.mixins.json"

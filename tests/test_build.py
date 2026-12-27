@@ -8,6 +8,17 @@ import build
 
 
 class DistributionTests(unittest.TestCase):
+    def test_licenses(self):
+        for filename in (f"100-Million-Advancements-Mod-{build.GAME}.jar",
+                         f"100-Million-Advancements-Datapack-{build.GAME}.zip", "fieldnotes.rules"):
+            with zipfile.ZipFile(build.BUILD / filename) as archive:
+                for name in ("LICENSE", "NOTICE.txt"):
+                    self.assertEqual(archive.read(name), (build.ROOT / name).read_bytes())
+                if filename.endswith(".jar"):
+                    self.assertEqual(json.loads(archive.read("fabric.mod.json"))["license"], "MIT")
+                    for name in ("mods.toml", "neoforge.mods.toml"):
+                        self.assertIn(b'license="MIT"', archive.read("META-INF/" + name))
+
     def test_loader_metadata(self):
         with zipfile.ZipFile(
             build.BUILD / f"100-Million-Advancements-Mod-{build.GAME}.jar"

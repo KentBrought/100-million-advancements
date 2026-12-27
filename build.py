@@ -106,6 +106,8 @@ def package(classes, rules, output):
         archive.writestr(info, value)
 
     with zipfile.ZipFile(output, "w") as archive:
+        for name in ("LICENSE", "NOTICE.txt"):
+            add(name, (ROOT / name).read_bytes())
         for path in sorted(resources.rglob("*")):
             if path.is_file():
                 add(
@@ -147,6 +149,7 @@ def main():
         for p in (ROOT / "generator").rglob("*")
         if p.is_file() and "__pycache__" not in p.parts
     )
+    inputs.extend([ROOT / "LICENSE", ROOT / "NOTICE.txt"])
     key = hashlib.sha256(
         (
             digest(client)

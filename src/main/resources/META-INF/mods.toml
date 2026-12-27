@@ -1,6 +1,6 @@
 modLoader="lowcodefml"
 loaderVersion="[1,)"
-license="All Rights Reserved"
+license="MIT"
 [[mods]]
 modId="fieldnotes"
 version="@VERSION@"
