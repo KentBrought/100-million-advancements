@@ -15,6 +15,15 @@ I added a few more advancements to Minecraft.
 
 Start a fresh Survival world and give the first load a little extra time. [Installation and troubleshooting](docs/wiki/Installation.md) · [All release files][release]
 
+<details>
+<summary>CurseForge previews for the project owner</summary>
+
+[Mod preview](https://www.curseforge.com/minecraft/mc-mods/advancement-master-100-million-advancements/preview) · [Data pack preview](https://www.curseforge.com/minecraft/data-packs/advancement-master-100-million-in-survival/preview)
+
+Both listings are unpublished. Use the GitHub downloads above for testing.
+
+</details>
+
 ## How many can you get in an hour?
 
 Choose **Advancement Race** on the title screen. Every new unlock counts, including the ones you get before you touch the keyboard. At zero, save your scorecard or keep playing without the timer. [Race rules and all 49 ranks](docs/wiki/Advancement-Race.md)
