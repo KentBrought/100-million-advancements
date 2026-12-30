@@ -30,7 +30,7 @@ public final class RaceResults extends Screen {
   private Component notice = Component.empty();
 
   public RaceResults(int points, String name) {
-    super(Component.literal("Advancement Race Complete!"));
+    super(Component.literal(Lang.ui("Advancement Race Complete!")));
     score = points;
     tier = Tier.earned(score);
     player = name;
@@ -44,36 +44,34 @@ public final class RaceResults extends Screen {
     addRenderableWidget(skin);
     shareButton =
         addRenderableWidget(
-            Button.builder(Component.literal("Share..."), b -> capture(Action.SHARE))
+            Button.builder(Component.literal(Lang.ui("Share...")), b -> capture(Action.SHARE))
                 .bounds(x - 139, y + 45, 70, 20)
                 .tooltip(
                     net.minecraft.client.gui.components.Tooltip.create(
-                        Component.literal("Copies the screenshot and opens sharing options.")))
+                        Component.literal(Lang.ui("Copies the screenshot and opens sharing options."))))
                 .build());
     saveButton =
         addRenderableWidget(
-            Button.builder(Component.literal("Save Screenshot"), b -> capture(Action.SAVE))
+            Button.builder(Component.literal(Lang.ui("Save Screenshot")), b -> capture(Action.SAVE))
                 .bounds(x - 65, y + 45, 100, 20)
                 .build());
     copyButton =
         addRenderableWidget(
-            Button.builder(Component.literal("Copy Screenshot"), b -> capture(Action.COPY))
+            Button.builder(Component.literal(Lang.ui("Copy Screenshot")), b -> capture(Action.COPY))
                 .bounds(x + 39, y + 45, 100, 20)
                 .build());
     copyButton.active = saveButton.active = shareButton.active = !saving;
     addRenderableWidget(
-        Button.builder(Component.literal("Continue Playing"), b -> onClose())
+        Button.builder(Component.literal(Lang.ui("Continue Playing")), b -> onClose())
             .bounds(x - 139, y + 69, 278, 20)
             .build());
     layoutCard();
   }
 
   private String shareText() {
-    return "I hit "
-        + tier.name
-        + " with "
-        + number(score)
-        + " advancements in 60 minutes of Minecraft Survival! #AdvancementRace";
+    return Lang.ui(
+        "I hit {0} with {1} advancements in 60 minutes of Minecraft Survival! #AdvancementRace",
+        Lang.ui(tier.name), number(score));
   }
 
   private void capture(Action requested) {
@@ -158,7 +156,7 @@ public final class RaceResults extends Screen {
     }
     notice =
         Component.literal(
-            success ? "Screenshot copied!" : "Could not copy. Use Save Screenshot instead.");
+            success ? Lang.ui("Screenshot copied!") : Lang.ui("Could not copy. Use Save Screenshot instead."));
     return success;
   }
 
@@ -173,9 +171,9 @@ public final class RaceResults extends Screen {
     rendered = true;
     int x = width / 2, y = height / 2 + (saveRequested ? 32 : 0), c = x + 34;
     g.centeredText(font, title, x, y - 101, 0xffffdd55);
-    g.centeredText(font, player + " earned", c, y - 78, -1);
-    g.centeredText(font, number(score) + " advancements", c, y - 62, 0xff80ff80);
-    g.centeredText(font, "in 60 minutes of Survival", c, y - 50, 0xffcccccc);
+    g.centeredText(font, Lang.ui("{0} earned", player), c, y - 78, -1);
+    g.centeredText(font, Lang.ui("{0} advancements", number(score)), c, y - 62, 0xff80ff80);
+    g.centeredText(font, Lang.ui("in 60 minutes of Survival"), c, y - 50, 0xffcccccc);
     g.blitSprite(
         GuiPipeline.TEXTURED,
         Identifier.withDefaultNamespace("advancements/challenge_frame_obtained"),
@@ -184,7 +182,7 @@ public final class RaceResults extends Screen {
         26,
         26);
     g.fakeItem(Book.icon(tier.item), c - 8, y - 30);
-    g.centeredText(font, tier.name, c, y - 5, 0xffffdd55);
+    g.centeredText(font, Lang.ui(tier.name), c, y - 5, 0xffffdd55);
     int filled = tier.pixels(score, 182);
     g.blitSprite(
         GuiPipeline.TEXTURED,
@@ -208,8 +206,8 @@ public final class RaceResults extends Screen {
     Tier next = tier.next();
     String goal =
         next == null
-            ? "Highest tier reached!"
-            : number(next.threshold - score) + " to " + next.name;
+            ? Lang.ui("Highest tier reached!")
+            : Lang.ui("{0} to {1}", number(next.threshold - score), Lang.ui(next.name));
     g.centeredText(font, goal, c, y + 22, -1);
     g.centeredText(
         font, font.plainSubstrByWidth(notice.getString(), width - 16), x, y + 96, 0xffcccccc);

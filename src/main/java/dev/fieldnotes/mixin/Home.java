@@ -18,24 +18,20 @@ abstract class Home extends Screen {
   private void fn$home(CallbackInfo ci) {
     if (minecraft.isDemo()) return;
     int top = height / 4 + 48;
-    int pitch = height < 260 ? 22 : 24;
-    int start = Math.min(top - 10, height - 44 - 5 * pitch);
-    // Keep the loader's Mods and Realms buttons together on the third row.
+    // The Realms notification icons are drawn at the vanilla position of the third row, so the
+    // rows above the new button stay where they are and only the ones below it move down.
     for (var child : children()) {
       if (child instanceof AbstractWidget w
           && w.getHeight() == 20
-          && Math.abs(w.getX() + w.getWidth() / 2 - width / 2) <= 120) {
-        int dy = w.getY() - top;
-        if (dy >= 0 && dy <= 96 && dy % 24 == 0) {
-          int row = dy / 24;
-          w.setY(start + (row >= 3 ? row + 1 : row) * pitch);
-        }
+          && Math.abs(w.getX() + w.getWidth() / 2 - width / 2) <= 120
+          && w.getY() >= top + 72) {
+        w.setY(w.getY() + 24);
       }
     }
     addRenderableWidget(
         Button.builder(
-                Component.literal("Advancement Race"), b -> minecraft.gui.setScreen(new Race(this)))
-            .bounds(width / 2 - 100, start + pitch * 3, 200, 20)
+                Component.literal(dev.fieldnotes.Lang.ui("Advancement Race")), b -> minecraft.gui.setScreen(new Race(this)))
+            .bounds(width / 2 - 100, top + 72, 200, 20)
             .build());
   }
 }

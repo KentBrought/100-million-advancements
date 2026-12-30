@@ -16,7 +16,7 @@ final class RaceShare extends Screen {
   private boolean copied;
 
   RaceShare(RaceResults results, String text, String filename, boolean copied) {
-    super(Component.literal("Share Race Results"));
+    super(Component.literal(Lang.ui("Share Race Results")));
     this.results = results;
     this.text = text;
     this.copied = copied;
@@ -39,8 +39,8 @@ final class RaceShare extends Screen {
               if (approved) com.mojang.blaze3d.Blaze3D.openUri(link);
               minecraft.gui.setScreen(this);
             },
-            Component.literal("Open " + link.getHost() + "?"),
-            Component.literal("Review your draft and paste the screenshot."),
+            Component.literal(Lang.ui("Open {0}?", link.getHost())),
+            Component.literal(Lang.ui("Review your draft and paste the screenshot.")),
             link,
             Component.translatable("gui.cancel"),
             true));
@@ -49,24 +49,24 @@ final class RaceShare extends Screen {
   @Override
   protected void init() {
     int y = height / 2 - 26;
-    button("Share on X", y, b -> compose("https://twitter.com/intent/tweet?text="));
-    button("Share on Bluesky", y + 22, b -> compose("https://bsky.app/intent/compose?text="));
-    button("Share on Reddit", y + 44, b -> compose("https://www.reddit.com/submit?title="));
+    button(Lang.ui("Share on X"), y, b -> compose("https://twitter.com/intent/tweet?text="));
+    button(Lang.ui("Share on Bluesky"), y + 22, b -> compose("https://bsky.app/intent/compose?text="));
+    button(Lang.ui("Share on Reddit"), y + 44, b -> compose("https://www.reddit.com/submit?title="));
     button(
-        "Copy Screenshot",
+        Lang.ui("Copy Screenshot"),
         y + 66,
         b -> {
           copied = results.copyCard();
-          b.setMessage(Component.literal(copied ? "Copied!" : "Retry Copy"));
+          b.setMessage(Component.literal(copied ? Lang.ui("Copied!") : Lang.ui("Retry Copy")));
         });
     if (filename != null)
       button(
-          "Open Screenshots Folder",
+          Lang.ui("Open Screenshots Folder"),
           y + 88,
           b ->
               com.mojang.blaze3d.Blaze3D.openUri(
                   new java.io.File(minecraft.gameDirectory, "screenshots").toURI()));
-    button("Back", y + (filename == null ? 92 : 112), b -> onClose());
+    button(Lang.ui("Back"), y + (filename == null ? 92 : 112), b -> onClose());
   }
 
   @Override
@@ -92,8 +92,8 @@ final class RaceShare extends Screen {
     g.centeredText(
         font,
         copied
-            ? "Screenshot copied! Paste with " + paste + "."
-            : "Copy failed. Go back and save the screenshot.",
+            ? Lang.ui("Screenshot copied! Paste with {0}.", paste)
+            : Lang.ui("Copy failed. Go back and save the screenshot."),
         x,
         y - 43,
         copied ? 0xff80ff80 : 0xffff8888);
