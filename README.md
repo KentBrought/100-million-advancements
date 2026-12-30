@@ -39,6 +39,12 @@ In the mod, press **L** and select **All → Fit** to see the entire tree. Check
 
 [Player guide](docs/wiki/Home.md) · [How the catalog works](docs/wiki/Catalog.md) · [Controls and screenshots](docs/wiki/Advancements.md) · [Build from source](BUILDING.md)
 
+## Languages
+
+The mod follows your game language. English and Japanese are included. Japanese translation by [Kazut0](https://github.com/kazuto06302).
+
+To add a language, copy `src/main/resources/i18n/ja_jp/` to a folder named after the Minecraft language code (for example `ko_kr`), translate every column after the first, keep placeholders such as `{0}`, and rebuild. The files are plain tab-separated text, so an AI assistant can translate them in batches. Missing lines stay in English.
+
 ## License
 
 The mod and data pack code use the [MIT License](LICENSE). Original artwork and branding remain [all rights reserved](NOTICE.txt).

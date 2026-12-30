@@ -73,9 +73,9 @@ final class RaceHud {
       int right,
       int y) {
     g.fakeItem(Book.icon(rank.item), x - 8, y);
-    String name = rank.name;
+    String name = Lang.ui(rank.name);
     if (font.width(name) > right - left)
-      name = rank == Tier.DRAGON_EGG ? "Max" : name.substring(name.lastIndexOf(' ') + 1);
+      name = rank == Tier.DRAGON_EGG ? Lang.ui("Max") : name.substring(name.lastIndexOf(' ') + 1);
     int start =
         Math.clamp(x - font.width(name) / 2, left, Math.max(left, right - font.width(name)));
     g.text(font, name, start, y + 18, earned ? 0xffffffff : 0xffcccccc);

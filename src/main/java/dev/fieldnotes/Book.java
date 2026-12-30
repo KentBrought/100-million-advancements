@@ -150,7 +150,10 @@ public class Book {
                           + " "
                           + a[2]
                           + " "
-                          + a[4]);
+                          + a[4]
+                          + (Lang.code().equals("en_us")
+                              ? ""
+                              : " " + Lang.text(a[3]) + " " + Lang.text(a[4])));
             }
             if (Arrays.stream(sizes).sum() != 100000000) throw new IOException("Index mismatch");
             ready = true;
@@ -201,8 +204,31 @@ public class Book {
     return a < 60 ? items[j][1] : floor[j / 32][1] + " " + prop[j % 32][1];
   }
 
+  private final Map<String, Entry> translated = new ConcurrentHashMap<>();
+
+  /** Native titles are shown with " — ", while the translation keys use the data's " · ". */
+  private static String title(String shown) {
+    return Lang.text(shown.replace(" — ", " · ")).replace(" · ", " — ");
+  }
+
   public Entry entry(int id) {
-    if (id < N) return nativeRows[id];
+    if (id < N) {
+      var e = nativeRows[id];
+      if (Lang.code().equals("en_us")) return e;
+      return translated.computeIfAbsent(
+          Lang.code() + id,
+          k ->
+              new Entry(
+                  e.number,
+                  e.cat,
+                  e.group,
+                  e.id,
+                  title(e.title),
+                  Lang.text(e.desc),
+                  e.frame,
+                  e.icon,
+                  e.parent));
+    }
     int a = action(id), index = id - start(a), j = index / 1000, k = index % 1000;
     String x = items[k][1], base = branch(a, j);
     String goal =
@@ -215,23 +241,32 @@ public class Book {
               + mob;
     }
     var story = Flavor.story(id, a, j, k);
-    boolean pun = Flavor.pun(a, j, k) && !Flavor.special.containsKey(id);
-    String title = story.title().replace("~", base).replace("^", pun ? Flavor.aliases[k] : x);
+    var local = Lang.joke(story.title());
+    // Item-name puns are English wordplay, so a translated line uses the real name.
+    boolean pun = local == null && Flavor.pun(a, j, k) && !Flavor.special.containsKey(id);
+    String shownBase =
+        local == null
+            ? base
+            : a < 60
+                ? Lang.name(base)
+                : Lang.ui(floor[j / 32][1]) + Lang.ui(prop[j % 32][1]);
+    String title =
+        (local == null ? story.title() : local[1])
+            .replace("~", shownBase)
+            .replace("^", pun ? Flavor.aliases[k] : local == null ? x : Lang.name(x));
     String desc =
-        story.joke()
+        (local == null ? story.joke() : local[2])
             + (pun ? " " + Flavor.aside[k] : "")
             + "\n"
-            + goal
-            + ".\n"
+            + Lang.text(goal + ".")
+            + "\n"
             + (a < 60
-                ? "Main hand: " + base
-                : "Stand on "
-                    + floor[j / 32][0]
-                    + ".\nPlace "
-                    + prop[j % 32][0]
-                    + " one block east at foot level.")
-            + "\nOffhand: "
-            + x;
+                ? Lang.ui("Main hand: {0}", Lang.name(base))
+                : Lang.ui("Stand on {0}.", Lang.name(floor[j / 32][0]))
+                    + "\n"
+                    + Lang.ui("Place {0} one block east at foot level.", Lang.name(prop[j % 32][0])))
+            + "\n"
+            + Lang.ui("Offhand: {0}", Lang.name(x));
     return new Entry(
         id,
         cat(a),

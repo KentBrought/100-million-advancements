@@ -32,7 +32,7 @@ public class Atlas extends Screen {
   }
 
   String categoryName(int c) {
-    return c < 0 ? "All" : c >= TABS ? vanillaTabs.tabs.get(c - TABS).name() : B.names[c];
+    return c < 0 ? Lang.ui("All") : c >= TABS ? vanillaTabs.tabs.get(c - TABS).name() : Lang.ui(B.names[c]);
   }
 
   int currentSlot() {
@@ -74,7 +74,7 @@ public class Atlas extends Screen {
   }
 
   public Atlas(Screen prev) {
-    super(Component.literal("Advancements"));
+    super(Component.literal(Lang.ui("Advancements")));
     back = prev;
   }
 
@@ -109,8 +109,8 @@ public class Atlas extends Screen {
             field.y(),
             field.width(),
             field.height(),
-            Component.literal("Search all challenges"));
-    search.setHint(Component.literal(field.width() < 106 ? "Search..." : "Search all tabs..."));
+            Component.literal(Lang.ui("Search all challenges")));
+    search.setHint(Component.literal(field.width() < 106 ? Lang.ui("Search...") : Lang.ui("Search all tabs...")));
     search.setMaxLength(120);
     search.setValue(query);
     search.setResponder(
@@ -677,7 +677,7 @@ public class Atlas extends Screen {
     if (results.count == 0) {
       g.centeredText(
           font,
-          earned ? "Nothing earned here yet" : "No matches",
+          Lang.ui(earned ? "Nothing earned here yet" : "No matches"),
           width / 2,
           (TOP + bottom) / 2,
           MUTED);
@@ -801,7 +801,7 @@ public class Atlas extends Screen {
     if (!B.ready) {
       g.centeredText(
           font,
-          B.error == null ? "Indexing advancements..." : B.error,
+          B.error == null ? Lang.ui("Indexing advancements...") : B.error,
           width / 2,
           height / 2,
           GOLD);
@@ -831,7 +831,7 @@ public class Atlas extends Screen {
     drawGrid(g, mx, my);
     g.disableScissor();
     int dark = 0xff303030;
-    g.text(font, "Advancements", 14, 51, dark, false);
+    g.text(font, Lang.ui("Advancements"), 14, 51, dark, false);
     int bx = bounds.progress.x(), bw = bounds.progress.width();
     g.fill(bx - 1, 48, bx + bw + 1, 63, WHITE);
     g.fill(bx - 1, 48, bx + bw, 62, 0xff393939);
@@ -846,7 +846,7 @@ public class Atlas extends Screen {
       tip(
           g,
           num(B.total) + " / 100,000,000",
-          "Mod catalog progress. Other tabs are tracked separately.",
+          Lang.ui("Mod catalog progress. Other tabs are tracked separately."),
           GOLD);
     button(g, Control.CLOSE, "X");
     button(g, Control.PREVIOUS_TABS, "<");
@@ -879,8 +879,8 @@ public class Atlas extends Screen {
       if (over)
         tip(
             g,
-            (v != null ? v.source() + " - " : "") + categoryName(c),
-            num(got) + " / " + num(all) + (v != null ? " entries complete" : " completed"),
+            (v != null ? Lang.ui(v.source()) + " - " : "") + categoryName(c),
+            num(got) + " / " + num(all) + (v != null ? Lang.ui(" entries complete") : Lang.ui(" completed")),
             GOLD);
     }
     var filter = bounds.controls.get(Control.EARNED);
@@ -894,27 +894,27 @@ public class Atlas extends Screen {
         filter.y() + 2,
         14,
         14);
-    g.text(font, "Earned", filter.x() + 17, filter.y() + 5, dark, false);
+    g.text(font, Lang.ui("Earned"), filter.x() + 17, filter.y() + 5, dark, false);
     button(g, Control.ZOOM_OUT, "-");
-    button(g, Control.FIT, "Fit");
+    button(g, Control.FIT, Lang.ui("Fit"));
     button(g, Control.ZOOM_IN, "+");
     button(g, Control.RESET, "100%");
     if (hovered == Control.EARNED)
       tip(
           g,
-          "Filter",
-          earned ? "Click to include incomplete entries." : "Show only completed entries.",
+          Lang.ui("Filter"),
+          earned ? Lang.ui("Click to include incomplete entries.") : Lang.ui("Show only completed entries."),
           GOLD);
     if (hovered == Control.FIT)
-      tip(g, "Fit view", "See the complete selection. Scroll to zoom.", GOLD);
-    if (hovered == Control.RESET) tip(g, "Reset view", "Center the tree at 100% zoom.", GOLD);
+      tip(g, Lang.ui("Fit view"), Lang.ui("See the complete selection. Scroll to zoom."), GOLD);
+    if (hovered == Control.RESET) tip(g, Lang.ui("Reset view"), Lang.ui("Center the tree at 100% zoom."), GOLD);
     g.fill(10, TOP - 2, width - 10, TOP, 0xff373737);
     g.fill(10, bottom, width - 10, bottom + 1, -1);
     g.fill(8, TOP - 2, 10, bottom, 0xff373737);
     g.fill(width - 10, TOP - 2, width - 8, bottom, -1);
     button(g, Control.PREVIOUS_REGION, "<");
     button(g, Control.NEXT_REGION, ">");
-    String heading = !query.isBlank() ? "Search" : categoryName(cat);
+    String heading = !query.isBlank() ? Lang.ui("Search") : categoryName(cat);
     String pct =
         zoom < .01 ? String.format(Locale.US, "%.3f%%", zoom * 100) : Math.round(zoom * 100) + "%";
     String total = num(results.count);
@@ -930,12 +930,12 @@ public class Atlas extends Screen {
       Entry e = entry(selected);
       boolean ok = complete(selected);
       if (masked(selected))
-        tip(g, "???", "Secret challenge. Unlock it to reveal its name and goal.", 0xffd190ff);
+        tip(g, "???", Lang.ui("Secret challenge. Unlock it to reveal its name and goal."), 0xffd190ff);
       else
         tip(
             g,
             e.title(),
-            e.desc() + (ok ? "\nCompleted" : ""),
+            e.desc() + (ok ? "\n" + Lang.ui("Completed") : ""),
             ok ? GREEN : e.frame().equals("challenge") ? 0xffd190ff : GOLD);
     }
   }

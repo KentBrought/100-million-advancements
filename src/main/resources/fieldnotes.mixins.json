@@ -16,7 +16,9 @@
     "Notifications",
     "CreateRaceWorld",
     "RaceProgress",
-    "RaceBossOffset"
+    "RaceBossOffset",
+    "DisplayText",
+    "SystemChat"
   ],
   "injectors": {
     "defaultRequire": 1
