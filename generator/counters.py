@@ -546,7 +546,7 @@ for liquid in ["water", "lava", "bubble_column", "powder_snow"]:
         neat(liquid),
         "Enter " + neat(liquid) + ".",
         icon(liquid),
-        c=trig("enter_block", block=liquid),
+        c=trig("enter_block", blocks=[liquid]),
         cat="swim",
         par=adv,
     )
@@ -556,7 +556,7 @@ for drag, k in [("true", "down"), ("false", "up")]:
         neat(k),
         "Enter a bubble column that pushes " + k + ".",
         "magma_block" if k == "down" else "soul_sand",
-        c=trig("enter_block", block="bubble_column", state={"drag": drag}),
+        c=trig("enter_block", blocks=["bubble_column"], state={"drag": drag}),
         cat="swim",
         par=adv,
     )
