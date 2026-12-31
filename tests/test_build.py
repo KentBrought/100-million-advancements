@@ -56,6 +56,22 @@ class DistributionTests(unittest.TestCase):
             2 * (320000 + 60 * 1000 + 40 * 31 * 32 + 1000),
         )
 
+    def test_enter_block_conditions(self):
+        expected = {
+            **{f"liquid/{block}": {"blocks": [block]} for block in
+               ("water", "lava", "bubble_column", "powder_snow")},
+            "bubble/down": {"blocks": ["bubble_column"], "state": {"drag": "true"}},
+            "bubble/up": {"blocks": ["bubble_column"], "state": {"drag": "false"}},
+        }
+        for filename in (f"100-Million-Advancements-Datapack-{build.GAME}.zip", "fieldnotes.rules"):
+            with zipfile.ZipFile(build.BUILD / filename) as pack:
+                for key, conditions in expected.items():
+                    with self.subTest(pack=filename, advancement=key):
+                        rule = json.loads(pack.read(f"data/fieldnotes/advancement/{key}.json"))
+                        self.assertEqual(rule["criteria"], {
+                            "do": {"trigger": "minecraft:enter_block", "conditions": conditions}
+                        })
+
     def test_packs(self):
         with (
             zipfile.ZipFile(build.BUILD / f"100-Million-Advancements-Datapack-{build.GAME}.zip") as plain,
